@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f6f1ea;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.card {
+    width: 650px;
+    background: #fff;
+    padding: 50px 30px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    animation: fadeIn 1.2s ease;
+}
+
+/* Heading */
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+}
+
+/* Guest Name */
+.guest-name {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #8b6f47;
+    animation: zoomIn 1s ease;
+}
+
+/* Details */
+.details {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+/* Button */
+.whatsapp-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background: #1ebe5d;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.5); opacity: 0;}
+    to { transform: scale(1); opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="title">Wedding Dinner Invitation</div>
+    <p>You are invited to celebrate</p>
+
+    <div class="guest-name" id="guestName">Guest</div>
+
+    <p>Join us for the wedding dinner of</p>
+
+    <h2>Parash & Pragna</h2>
+
+    <div class="details">
+        <p><strong>Date:</strong> 10 May 2026</p>
+        <p><strong>Time:</strong> 07:00 PM</p>
+        <p><strong>Venue:</strong> Navandra, Somnath</p>
+    </div>
+
+    <a id="whatsappShare" class="whatsapp-btn" target="_blank">
+        Share via WhatsApp
+    </a>
+</div>
+
+<script>
+// Get name from URL
+const params = new URLSearchParams(window.location.search);
+let name = params.get("name");
+
+if (!name || name.trim() === "") {
+    name = "Dear Guest";
+}
+
+name = decodeURIComponent(name);
+
+// Set name
+document.getElementById("guestName").innerText = name;
+
+// Create share link
+const currentUrl = window.location.href;
+
+const message = `You're invited to our Wedding Dinner 💐\n\nGuest: ${name}\n\nView Invitation:\n${currentUrl}`;
+
+const whatsappURL = "https://wa.me/?text=" + encodeURIComponent(message);
+
+// Set button link
+document.getElementById("whatsappShare").href = whatsappURL;
+</script>
+
+</body>
+</html>
